@@ -56,17 +56,21 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
   padding-block: .4rem .15rem;
 }
 
-.brand {
-  display: block;
-  width: 83%;
-  margin-inline: auto;
-}
+.brand { display: block; }
 
 .brand img {
   display: block;
   width: 100%;
   height: auto;
-  /* Crop the university seal at the left edge of the banner. */
+}
+
+/* Crop the university seal on pages that use the original banner. */
+.brand:not(.brand-full-banner) {
+  width: 83%;
+  margin-inline: auto;
+}
+
+.brand:not(.brand-full-banner) img {
   aspect-ratio: 3986 / 773;
   object-fit: cover;
   object-position: right;

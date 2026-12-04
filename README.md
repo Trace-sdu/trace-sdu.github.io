@@ -7,8 +7,8 @@ The academic website of the Team for Research on Atmospheric Chemistry & Environ
 | Home | `index.html` |
 | Research | `research/index.html` |
 | Publication | `publication/index.html` |
-| Principal Investigator | `people/principal-investigator/index.html` |
-| Faculty | `people/faculty/index.html` |
+| Team Leader | `people/principal-investigator/index.html` |
+| Principal Investigator | `people/faculty/index.html` |
 | Team Member | `people/team-member/index.html` |
 | Alumni | `people/alumni/index.html` |
 

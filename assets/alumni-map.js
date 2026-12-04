@@ -9,6 +9,7 @@
   const cities = {
     beijing: { name: 'Beijing', coordinates: [39.90, 116.41], inChina: true },
     durham: { name: 'Durham, NC', coordinates: [36.00, -78.90] },
+    hongkong: { name: 'Hong Kong', coordinates: [22.32, 114.17], inChina: true },
     irvine: { name: 'Irvine, CA', coordinates: [33.68, -117.83] },
     jinan: { name: 'Jinan', coordinates: [36.67, 117.12], inChina: true },
     jiujiang: { name: 'Jiujiang', coordinates: [29.71, 115.99], inChina: true },

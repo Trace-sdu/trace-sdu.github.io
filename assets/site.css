@@ -183,6 +183,18 @@ p { max-width: 68ch; margin: .8rem 0 0; }
 .research-topic:target h2 { color: var(--link); }
 .research-figure { display: block; width: 100%; height: auto; margin-top: 1.25rem; }
 
+.observation-sites h3 { margin: 1.5rem 0 0; font-size: 1.125rem; line-height: 1.4; }
+.observation-sites h4 { margin: 1.2rem 0 0; font-size: 1rem; line-height: 1.4; }
+.observation-details {
+  display: grid;
+  grid-template-columns: fit-content(30%) minmax(0, 1fr);
+  gap: .65rem 1.15rem;
+  max-width: 44rem;
+  margin: .7rem 0 0;
+}
+.observation-details dt { font-weight: 650; }
+.observation-details dd { margin: 0; }
+
 .topic-nav {
   grid-area: index;
   position: sticky;

@@ -195,13 +195,6 @@ p { max-width: 68ch; margin: .8rem 0 0; }
 }
 .observation-details dt { font-weight: 650; }
 .observation-details dd { margin: 0; }
-.field-platforms {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  max-width: 44rem;
-  margin: 1.25rem 0 0;
-}
 .marine-observation figure { margin-top: 1rem; }
 
 .topic-nav {

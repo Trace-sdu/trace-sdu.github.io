@@ -173,7 +173,7 @@ p { max-width: 68ch; margin: .8rem 0 0; }
 
 .research-topics { grid-area: topics; }
 
-.research-topic { scroll-margin-top: 1.5rem; }
+.research-topic, #mt-tai-observatory { scroll-margin-top: 1.5rem; }
 .research-topic + .research-topic {
   margin-top: 2rem;
   padding-top: 1.75rem;

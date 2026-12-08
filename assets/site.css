@@ -228,6 +228,7 @@ p { max-width: 68ch; margin: .8rem 0 0; }
   line-height: 1.5;
   text-decoration: none;
 }
+.topic-nav ul ul a { padding-inline-start: 1.5rem; font-size: .875rem; }
 .topic-nav a:hover { color: var(--link); text-decoration: underline; }
 .topic-nav a[aria-current="location"] {
   border-inline-start-color: var(--link);

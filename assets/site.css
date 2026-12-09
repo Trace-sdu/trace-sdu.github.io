@@ -372,6 +372,11 @@ p { max-width: 68ch; margin: .8rem 0 0; }
   transform: scale(1.25);
   transform-origin: center 80%;
 }
+.bin-luo-portrait img {
+  object-position: 31% center;
+  transform: scale(1.43);
+  transform-origin: center 53%;
+}
 .member-profile figcaption { margin-top: .3rem; color: var(--muted); font-size: .75rem; line-height: 1.3; }
 .member-profile h3 { margin: 0; font-size: 1.125rem; }
 .member-profile p { margin-top: .25rem; max-width: none; }

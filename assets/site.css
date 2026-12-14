@@ -364,6 +364,7 @@ p { max-width: 68ch; margin: .8rem 0 0; }
 
 .member-profile figure { margin: 0; }
 .member-profile img { display: block; width: 100%; height: auto; }
+.member-profile .member-portrait-centered { aspect-ratio: 3 / 4; object-fit: cover; }
 .member-portrait-crop { aspect-ratio: 3 / 4; overflow: hidden; }
 .member-portrait-crop img {
   height: 100%;

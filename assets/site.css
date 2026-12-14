@@ -404,6 +404,7 @@ p { max-width: 68ch; margin: .8rem 0 0; }
 .alumni-group + .alumni-group { margin-top: 1rem; }
 
 .alumni-group summary {
+  color: var(--brand-purple);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -416,7 +417,8 @@ p { max-width: 68ch; margin: .8rem 0 0; }
 }
 
 .alumni-group summary::-webkit-details-marker { display: none; }
-.alumni-group summary:hover { color: var(--link); }
+.alumni-group summary > span { text-decoration: underline; text-underline-offset: .18em; }
+.alumni-group summary:hover > span { text-decoration-thickness: .12em; }
 
 .alumni-group summary::after {
   content: "";

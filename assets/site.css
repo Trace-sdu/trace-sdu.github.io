@@ -269,6 +269,16 @@ p { max-width: 68ch; margin: .8rem 0 0; }
   margin-top: 1.9rem;
 }
 
+.home-layout .research-study {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.home-layout .research-study > .research-study-figure {
+  width: min(100%, 46rem);
+  justify-self: center;
+}
+
 .research-study h3, .research-references-title { margin: 0; font-size: 1.1rem; line-height: 1.4; }
 .research-study p { max-width: none; margin-top: .65rem; }
 .research-study-figure { margin: 0; }

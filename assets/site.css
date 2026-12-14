@@ -399,6 +399,7 @@ p { max-width: 68ch; margin: .8rem 0 0; }
   font-weight: 650;
 }
 
+.alumni-page { min-width: 0; }
 .alumni-groups { margin-top: 1.5rem; }
 .alumni-group + .alumni-group { margin-top: 1rem; }
 
@@ -429,7 +430,7 @@ p { max-width: 68ch; margin: .8rem 0 0; }
 
 .alumni-group[open] summary::after { transform: rotate(45deg); }
 .alumni-group summary:focus-visible, .alumni-directory:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
-.alumni-directory { overflow-x: auto; }
+.alumni-directory { position: relative; overflow-x: auto; }
 
 .alumni-table {
   width: 100%;

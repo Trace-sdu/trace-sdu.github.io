@@ -258,6 +258,7 @@ p { max-width: 68ch; margin: .8rem 0 0; }
 .research-overview li + li { margin-top: .2rem; }
 
 .research-highlight { max-width: none; }
+.research-highlight > p { max-width: none; }
 .research-highlight h2 { color: #88254f; font-size: clamp(1.35rem, 2.5vw, 1.65rem); }
 
 .research-study {

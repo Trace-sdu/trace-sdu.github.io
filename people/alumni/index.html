@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="TRACE alumni, their time and roles in the group, and their current positions.">
+  <meta name="description" content="TRACE alumni, their time at TRACE, current positions, and contact information.">
   <title>Alumni | TRACE</title>
   <link rel="icon" type="image/png" sizes="48x48" href="../../favicon.png">
-  <link rel="stylesheet" href="../../assets/site.css?v=alumni-directory">
+  <link rel="stylesheet" href="../../assets/site.css?v=alumni-contacts">
   <link rel="stylesheet" href="../../assets/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="../../assets/vendor/leaflet-markercluster/MarkerCluster.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
@@ -73,206 +73,284 @@
       </div>
     </section>
 
-    <table class="alumni-table" aria-labelledby="alumni-title">
-      <thead>
-        <tr>
-          <th scope="col">Name</th>
-          <th scope="col">Time and Role at TRACE</th>
-          <th scope="col">Current Position</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr id="chen-tianshu" data-alumni-city="qingdao" data-alumni-role="phd" tabindex="-1">
-          <th scope="row"><a href="https://coas.ouc.edu.cn/2025/1218/c8874a513439/page.htm">Chen, Tianshu</a></th>
-          <td><span class="alumni-term">2015–2022</span> · Ph.D. Student</td>
-          <td>Associate Professor<br>Ocean University of China</td>
-        </tr>
-        <tr>
-          <th scope="row">Dong, Can</th>
-          <td>Postdoctoral Fellow</td>
-          <td></td>
-        </tr>
-        <tr id="gu-rongrong" data-alumni-city="beijing" data-alumni-role="phd" tabindex="-1">
-          <th scope="row">Gu, Rongrong</th>
-          <td><span class="alumni-term">2014–2022</span> · Ph.D. Student</td>
-          <td>Postdoctoral Researcher<br>Peking University</td>
-        </tr>
-        <tr id="han-zizhen" data-alumni-city="beijing" data-alumni-role="visiting" tabindex="-1">
-          <th scope="row">Han, Zizhen</th>
-          <td><span class="alumni-term">2023–2025</span> · Research Assistant</td>
-          <td>Ph.D. Student<br>Beijing University of Technology</td>
-        </tr>
-        <tr>
-          <th scope="row">Ji, Xuanying</th>
-          <td><span class="alumni-term">2023–2026</span> · Master’s Student</td>
-          <td><span aria-hidden="true">—</span><span class="visually-hidden">Current position not listed</span></td>
-        </tr>
-        <tr id="jiang-ying" data-alumni-city="jiujiang" data-alumni-role="phd" tabindex="-1">
-          <th scope="row"><a href="https://zhxy.jju.edu.cn/info/1065/2914.htm">Jiang, Ying</a></th>
-          <td><span class="alumni-term">2016–2022</span> · Ph.D. Student</td>
-          <td>Associate Professor<br>Jiujiang University</td>
-        </tr>
-        <tr>
-          <th scope="row">Li, Dandan</th>
-          <td><span class="alumni-term">2015–2018</span> · Master’s Student</td>
-          <td><span aria-hidden="true">—</span><span class="visually-hidden">Current position not listed</span></td>
-        </tr>
-        <tr id="li-hongyong" data-alumni-city="jinan" data-alumni-role="masters phd" tabindex="-1">
-          <th scope="row">Li, Hongyong</th>
-          <td><span class="alumni-term">2017–2020</span> · Master’s Student<br>
-              <span class="alumni-term">2020–2025</span> · Ph.D. Student</td>
-          <td>Lecturer<br>Aerospace Information Technology University</td>
-        </tr>
-        <tr>
-          <th scope="row">Li, Juan</th>
-          <td><span class="alumni-term">2017–2020</span> · Master’s Student</td>
-          <td><span aria-hidden="true">—</span><span class="visually-hidden">Current position not listed</span></td>
-        </tr>
-        <tr>
-          <th scope="row">Li, Lin</th>
-          <td><span class="alumni-term">2023–2025</span> · Postdoctoral Fellow</td>
-          <td><span aria-hidden="true">—</span><span class="visually-hidden">Current position not listed</span></td>
-        </tr>
-        <tr>
-          <th scope="row">Li, Zeyuan</th>
-          <td><span class="alumni-term">2015–2018</span> · Master’s Student</td>
-          <td><span aria-hidden="true">—</span><span class="visually-hidden">Current position not listed</span></td>
-        </tr>
-        <tr id="liu-yuhong" data-alumni-city="qingdao" data-alumni-role="masters" tabindex="-1">
-          <th scope="row">Liu, Yuhong</th>
-          <td><span class="alumni-term">2018–2021</span> · Master’s Student</td>
-          <td>Ph.D. Student<br>Ocean University of China</td>
-        </tr>
-        <tr id="liu-zhou" data-alumni-city="shanghai" data-alumni-role="visiting" tabindex="-1">
-          <th scope="row">Liu, Zhou</th>
-          <td><span class="alumni-term">2023–2024</span> · Research Assistant</td>
-          <td>Ph.D. Student<br>Fudan University</td>
-        </tr>
-        <tr id="mu-jiangshan" data-alumni-city="durham" data-alumni-role="masters phd" tabindex="-1">
-          <th scope="row"><a href="https://jiangshanmu.github.io/mujsh.github.io/">Mu, Jiangshan</a></th>
-          <td><span class="alumni-term">2018–2021</span> · Master’s Student<br>
-              <span class="alumni-term">2021–2025</span> · Ph.D. Student</td>
-          <td>Postdoctoral Researcher<br>Duke University</td>
-        </tr>
-        <tr id="nie-yanqiu" data-alumni-city="nanjing" data-alumni-role="masters" tabindex="-1">
-          <th scope="row">Nie, Yanqiu</th>
-          <td><span class="alumni-term">2021–2024</span> · Master’s Student</td>
-          <td>Ph.D. Student<br>Nanjing University</td>
-        </tr>
-        <tr>
-          <th scope="row">Shan, Ye</th>
-          <td><span class="alumni-term">2017–2025</span> · Ph.D. Student</td>
-          <td><span aria-hidden="true">—</span><span class="visually-hidden">Current position not listed</span></td>
-        </tr>
-        <tr id="shen-hengqing" data-alumni-city="qingdao" data-alumni-role="postdoc" tabindex="-1">
-          <th scope="row"><a href="https://faculty.sdu.edu.cn/hengqing/en/index.htm">Shen, Hengqing</a></th>
-          <td>Postdoctoral Fellow</td>
-          <td>Professor<br>Shandong University</td>
-        </tr>
-        <tr>
-          <th scope="row">Sun, Jingjing</th>
-          <td><span class="alumni-term">2015–2018</span> · Master’s Student</td>
-          <td><span aria-hidden="true">—</span><span class="visually-hidden">Current position not listed</span></td>
-        </tr>
-        <tr id="sun-lei" data-alumni-city="jinan" data-alumni-role="phd" tabindex="-1">
-          <th scope="row">Sun, Lei</th>
-          <td><span class="alumni-term">2015–2019</span> · Ph.D. Student</td>
-          <td>Associate Professor<br>Qilu University of Technology</td>
-        </tr>
-        <tr>
-          <th scope="row">Sun, Yue</th>
-          <td><span class="alumni-term">2019–2022</span> · Master’s Student<br>
-              <span class="alumni-term">2022–2026</span> · Ph.D. Student</td>
-          <td><span aria-hidden="true">—</span><span class="visually-hidden">Current position not listed</span></td>
-        </tr>
-        <tr>
-          <th scope="row">Tang, Jinghao</th>
-          <td><span class="alumni-term">2021–2024</span> · Visiting Student</td>
-          <td><span aria-hidden="true">—</span><span class="visually-hidden">Current position not listed</span></td>
-        </tr>
-        <tr id="wen-liang" data-alumni-city="beijing" data-alumni-role="phd" tabindex="-1">
-          <th scope="row">Wen, Liang</th>
-          <td><span class="alumni-term">2015–2019</span> · Ph.D. Student</td>
-          <td>Postdoctoral Researcher<br>Chinese Research Academy of Environmental Sciences</td>
-        </tr>
-        <tr>
-          <th scope="row">Wu, Lin</th>
-          <td><span class="alumni-term">2016–2018</span> · Master’s Student</td>
-          <td>Ph.D. Student<br>State University of New York</td>
-        </tr>
-        <tr id="yang-juan" data-alumni-city="qingdao" data-alumni-role="masters" tabindex="-1">
-          <th scope="row">Yang, Juan</th>
-          <td><span class="alumni-term">2018–2021</span> · Master’s Student</td>
-          <td>Postdoctoral Researcher<br>TRACE</td>
-        </tr>
-        <tr id="yang-xue" data-alumni-city="jinan" data-alumni-role="phd" tabindex="-1">
-          <th scope="row"><a href="https://www.sdjzu.edu.cn/szhjgc/info/1393/6941.htm">Yang, Xue</a></th>
-          <td><span class="alumni-term">2013–2018</span> · Ph.D. Student</td>
-          <td>Associate Professor<br>Shandong Jianzhu University</td>
-        </tr>
-        <tr>
-          <th scope="row">Yu, Chuan</th>
-          <td><span class="alumni-term">2015–2022</span> · Ph.D. Student</td>
-          <td><span aria-hidden="true">—</span><span class="visually-hidden">Current position not listed</span></td>
-        </tr>
-        <tr>
-          <th scope="row">Zhang, Hanyuan</th>
-          <td><span class="alumni-term">2023–2026</span> · Master’s Student</td>
-          <td><span aria-hidden="true">—</span><span class="visually-hidden">Current position not listed</span></td>
-        </tr>
-        <tr id="zhang-ji" data-alumni-city="nanjing" data-alumni-role="masters" tabindex="-1">
-          <th scope="row">Zhang, Ji</th>
-          <td><span class="alumni-term">2020–2023</span> · Master’s Student</td>
-          <td>Ph.D. Student<br>Nanjing University</td>
-        </tr>
-        <tr>
-          <th scope="row">Zhang, Jisheng</th>
-          <td><span class="alumni-term">2022–2025</span> · Master’s Student</td>
-          <td><span aria-hidden="true">—</span><span class="visually-hidden">Current position not listed</span></td>
-        </tr>
-        <tr id="zhang-yingnan" data-alumni-city="irvine" data-alumni-role="phd" tabindex="-1">
-          <th scope="row">Zhang, Yingnan</th>
-          <td><span class="alumni-term">2017–2022</span> · Ph.D. Student</td>
-          <td>Postdoctoral Fellow<br>University of California, Irvine</td>
-        </tr>
-        <tr>
-          <th scope="row">Zhao, Feng</th>
-          <td><span class="alumni-term">2019–2022</span> · Master’s Student</td>
-          <td><span aria-hidden="true">—</span><span class="visually-hidden">Current position not listed</span></td>
-        </tr>
-        <tr id="zhao-min" data-alumni-city="irvine" data-alumni-role="masters phd" tabindex="-1">
-          <th scope="row">Zhao, Min</th>
-          <td><span class="alumni-term">2019–2022</span> · Master’s Student<br>
-              <span class="alumni-term">2022–2026</span> · Ph.D. Student</td>
-          <td>Postdoctoral Researcher<br>University of California, Irvine</td>
-        </tr>
-        <tr id="zhao-na" data-alumni-city="qingdao" data-alumni-role="postdoc" tabindex="-1">
-          <th scope="row"><a href="https://hjxy.qut.edu.cn/info/1076/7549.htm">Zhao, Na</a></th>
-          <td><span class="alumni-term">2023–2025</span> · Postdoctoral Fellow</td>
-          <td>Associate Professor<br>Qingdao University of Technology</td>
-        </tr>
-        <tr id="zheng-penggang" data-alumni-city="ningbo" data-alumni-role="masters" tabindex="-1">
-          <th scope="row">Zheng, Penggang</th>
-          <td><span class="alumni-term">2016–2018</span> · Master’s Student</td>
-          <td>Postdoctoral Researcher<br>Eastern Institute of Technology, Ningbo</td>
-        </tr>
-        <tr id="zhong-xuelian" data-alumni-city="hongkong" data-alumni-role="phd" tabindex="-1">
-          <th scope="row"><a href="https://zhongdom0619.github.io/xuelian/">Zhong, Xuelian</a></th>
-          <td><span class="alumni-term">2021–2026</span> · Ph.D. Student</td>
-          <td>Postdoctoral Researcher<br>The Hong Kong Polytechnic University</td>
-        </tr>
-        <tr>
-          <th scope="row">Zong, Ruihan</th>
-          <td><span class="alumni-term">2015–2018</span> · Master’s Student</td>
-          <td><span aria-hidden="true">—</span><span class="visually-hidden">Current position not listed</span></td>
-        </tr>
-        <tr id="zhu-yujiao" data-alumni-city="qingdao" data-alumni-role="postdoc" tabindex="-1">
-          <th scope="row"><a href="https://faculty.sdu.edu.cn/zhuyujiao/en/index.htm">Zhu, Yujiao</a></th>
-          <td>Postdoctoral Fellow</td>
-          <td>Associate Professor<br>Shandong University</td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="alumni-directory" role="region" aria-label="Alumni directory" tabindex="0">
+      <table class="alumni-table" aria-labelledby="alumni-title">
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Time at TRACE</th>
+            <th scope="col">Current Position</th>
+            <th scope="col">Email</th>
+          </tr>
+        </thead>
+        <tbody aria-labelledby="alumni-postdoc">
+          <tr>
+            <th class="alumni-group-heading" id="alumni-postdoc" scope="rowgroup" colspan="4">Postdoc</th>
+          </tr>
+          <tr id="shen-hengqing" data-alumni-city="qingdao" data-alumni-role="postdoc" tabindex="-1">
+            <th scope="row"><a href="https://faculty.sdu.edu.cn/hengqing/en/index.htm">Shen, Hengqing</a></th>
+            <td><span class="alumni-term">2019–2023</span></td>
+            <td>Professor<br>Shandong University</td>
+            <td><a href="mailto:hqshen@sdu.edu.cn">hqshen@sdu.edu.cn</a></td>
+          </tr>
+          <tr id="zhu-yujiao" data-alumni-city="qingdao" data-alumni-role="postdoc" tabindex="-1">
+            <th scope="row"><a href="https://faculty.sdu.edu.cn/zhuyujiao/en/index.htm">Zhu, Yujiao</a></th>
+            <td><span class="alumni-term">2019–2021</span></td>
+            <td>Associate Professor<br>Shandong University</td>
+            <td><a href="mailto:zhuyujiao@sdu.edu.cn">zhuyujiao@sdu.edu.cn</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Li, Lin</th>
+            <td><span class="alumni-term">2023–2025</span></td>
+            <td><span aria-hidden="true">—</span><span class="visually-hidden">Current position not listed</span></td>
+            <td><a href="mailto:linli@sdu.edu.cn">linli@sdu.edu.cn</a></td>
+          </tr>
+          <tr id="zhao-na" data-alumni-city="qingdao" data-alumni-role="postdoc" tabindex="-1">
+            <th scope="row"><a href="https://hjxy.qut.edu.cn/info/1076/7549.htm">Zhao, Na</a></th>
+            <td><span class="alumni-term">2023–2025</span></td>
+            <td>Associate Professor<br>Qingdao University of Technology</td>
+            <td><a href="mailto:zhaona@qut.edu.cn">zhaona@qut.edu.cn</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Dong, Can</th>
+            <td><span aria-hidden="true">—</span><span class="visually-hidden">Dates not listed</span></td>
+            <td><span aria-hidden="true">—</span><span class="visually-hidden">Current position not listed</span></td>
+            <td><a href="mailto:can-dong@sdu.edu.cn">can-dong@sdu.edu.cn</a><small class="alumni-email-note">Previously listed</small></td>
+          </tr>
+        </tbody>
+        <tbody aria-labelledby="alumni-phd">
+          <tr>
+            <th class="alumni-group-heading" id="alumni-phd" scope="rowgroup" colspan="4">PhD</th>
+          </tr>
+          <tr id="yang-xue" data-alumni-city="jinan" data-alumni-role="phd" tabindex="-1">
+            <th scope="row"><a href="https://www.sdjzu.edu.cn/szhjgc/info/1393/6941.htm">Yang, Xue</a></th>
+            <td><span class="alumni-term">2013–2018</span></td>
+            <td>Associate Professor<br>Shandong Jianzhu University</td>
+            <td><a href="mailto:yanxgue19@sdjzu.edu.cn">yanxgue19@sdjzu.edu.cn</a></td>
+          </tr>
+          <tr id="gu-rongrong" data-alumni-city="beijing" data-alumni-role="phd" tabindex="-1">
+            <th scope="row">Gu, Rongrong</th>
+            <td><span class="alumni-term">2014–2022</span></td>
+            <td>Postdoctoral Researcher<br>Peking University</td>
+            <td><a href="mailto:gurr15@163.com">gurr15@163.com</a><small class="alumni-email-note">Previously listed</small></td>
+          </tr>
+          <tr id="chen-tianshu" data-alumni-city="qingdao" data-alumni-role="phd" tabindex="-1">
+            <th scope="row"><a href="https://coas.ouc.edu.cn/2025/1218/c8874a513439/page.htm">Chen, Tianshu</a></th>
+            <td><span class="alumni-term">2015–2022</span></td>
+            <td>Associate Professor<br>Ocean University of China</td>
+            <td><a href="mailto:tianshu.chen@ouc.edu.cn">tianshu.chen@ouc.edu.cn</a></td>
+          </tr>
+          <tr id="sun-lei" data-alumni-city="jinan" data-alumni-role="phd" tabindex="-1">
+            <th scope="row">Sun, Lei</th>
+            <td><span class="alumni-term">2015–2019</span></td>
+            <td>Associate Professor<br>Qilu University of Technology</td>
+            <td><a href="mailto:sunlei@qlu.edu.cn">sunlei@qlu.edu.cn</a></td>
+          </tr>
+          <tr id="wen-liang" data-alumni-city="beijing" data-alumni-role="phd" tabindex="-1">
+            <th scope="row">Wen, Liang</th>
+            <td><span class="alumni-term">2015–2019</span></td>
+            <td>Postdoctoral Researcher<br>Chinese Research Academy of Environmental Sciences</td>
+            <td><a href="mailto:wenliang9315@163.com">wenliang9315@163.com</a><small class="alumni-email-note">Previously listed</small></td>
+          </tr>
+          <tr>
+            <th scope="row">Yu, Chuan</th>
+            <td><span class="alumni-term">2015–2022</span></td>
+            <td><span aria-hidden="true">—</span><span class="visually-hidden">Current position not listed</span></td>
+            <td><span aria-hidden="true">—</span><span class="visually-hidden">Email not listed</span></td>
+          </tr>
+          <tr id="jiang-ying" data-alumni-city="jiujiang" data-alumni-role="phd" tabindex="-1">
+            <th scope="row"><a href="https://zhxy.jju.edu.cn/info/1065/2914.htm">Jiang, Ying</a></th>
+            <td><span class="alumni-term">2016–2022</span></td>
+            <td>Associate Professor<br>Jiujiang University</td>
+            <td><a href="mailto:m15165122303@163.com">m15165122303@163.com</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Shan, Ye</th>
+            <td><span class="alumni-term">2017–2025</span></td>
+            <td><span aria-hidden="true">—</span><span class="visually-hidden">Current position not listed</span></td>
+            <td><a href="mailto:201712638@mail.sdu.edu.cn">201712638@mail.sdu.edu.cn</a><small class="alumni-email-note">Previously listed</small></td>
+          </tr>
+          <tr id="zhang-yingnan" data-alumni-city="irvine" data-alumni-role="phd" tabindex="-1">
+            <th scope="row">Zhang, Yingnan</th>
+            <td><span class="alumni-term">2017–2022</span></td>
+            <td>Postdoctoral Fellow<br>University of California, Irvine</td>
+            <td><a href="mailto:yingnan@mail.sdu.edu.cn">yingnan@mail.sdu.edu.cn</a><small class="alumni-email-note">Previously listed</small></td>
+          </tr>
+          <tr id="li-hongyong" data-alumni-city="jinan" data-alumni-role="masters phd" tabindex="-1">
+            <th scope="row">Li, Hongyong</th>
+            <td><span class="alumni-term">2020–2025</span></td>
+            <td>Lecturer<br>Aerospace Information Technology University</td>
+            <td><a href="mailto:lihongyong0501@163.com">lihongyong0501@163.com</a><small class="alumni-email-note">Previously listed</small></td>
+          </tr>
+          <tr id="mu-jiangshan" data-alumni-city="durham" data-alumni-role="masters phd" tabindex="-1">
+            <th scope="row"><a href="https://jiangshanmu.github.io/mujsh.github.io/">Mu, Jiangshan</a></th>
+            <td><span class="alumni-term">2021–2025</span></td>
+            <td>Postdoctoral Researcher<br>Duke University</td>
+            <td><a href="mailto:jiangshan.mu@duke.edu">jiangshan.mu@duke.edu</a></td>
+          </tr>
+          <tr id="zhong-xuelian" data-alumni-city="hongkong" data-alumni-role="phd" tabindex="-1">
+            <th scope="row"><a href="https://zhongdom0619.github.io/xuelian/">Zhong, Xuelian</a></th>
+            <td><span class="alumni-term">2021–2026</span></td>
+            <td>Postdoctoral Researcher<br>The Hong Kong Polytechnic University</td>
+            <td><a href="mailto:xuelianzhong@mail.sdu.edu.cn">xuelianzhong@mail.sdu.edu.cn</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Sun, Yue</th>
+            <td><span class="alumni-term">2022–2026</span></td>
+            <td><span aria-hidden="true">—</span><span class="visually-hidden">Current position not listed</span></td>
+            <td><a href="mailto:YueS516@163.com">YueS516@163.com</a><small class="alumni-email-note">Previously listed</small></td>
+          </tr>
+          <tr id="zhao-min" data-alumni-city="irvine" data-alumni-role="masters phd" tabindex="-1">
+            <th scope="row">Zhao, Min</th>
+            <td><span class="alumni-term">2022–2026</span></td>
+            <td>Postdoctoral Researcher<br>University of California, Irvine</td>
+            <td><a href="mailto:mzhao361@163.com">mzhao361@163.com</a><small class="alumni-email-note">Previously listed</small></td>
+          </tr>
+        </tbody>
+        <tbody aria-labelledby="alumni-masters">
+          <tr>
+            <th class="alumni-group-heading" id="alumni-masters" scope="rowgroup" colspan="4">Master’s</th>
+          </tr>
+          <tr>
+            <th scope="row">Li, Dandan</th>
+            <td><span class="alumni-term">2015–2018</span></td>
+            <td><span aria-hidden="true">—</span><span class="visually-hidden">Current position not listed</span></td>
+            <td><span aria-hidden="true">—</span><span class="visually-hidden">Email not listed</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Li, Zeyuan</th>
+            <td><span class="alumni-term">2015–2018</span></td>
+            <td><span aria-hidden="true">—</span><span class="visually-hidden">Current position not listed</span></td>
+            <td><span aria-hidden="true">—</span><span class="visually-hidden">Email not listed</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Sun, Jingjing</th>
+            <td><span class="alumni-term">2015–2018</span></td>
+            <td><span aria-hidden="true">—</span><span class="visually-hidden">Current position not listed</span></td>
+            <td><span aria-hidden="true">—</span><span class="visually-hidden">Email not listed</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Zong, Ruihan</th>
+            <td><span class="alumni-term">2015–2018</span></td>
+            <td><span aria-hidden="true">—</span><span class="visually-hidden">Current position not listed</span></td>
+            <td><span aria-hidden="true">—</span><span class="visually-hidden">Email not listed</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Wu, Lin</th>
+            <td><span class="alumni-term">2016–2018</span></td>
+            <td>Ph.D. Student<br>State University of New York</td>
+            <td><span aria-hidden="true">—</span><span class="visually-hidden">Email not listed</span></td>
+          </tr>
+          <tr id="zheng-penggang" data-alumni-city="ningbo" data-alumni-role="masters" tabindex="-1">
+            <th scope="row">Zheng, Penggang</th>
+            <td><span class="alumni-term">2016–2018</span></td>
+            <td>Postdoctoral Researcher<br>Eastern Institute of Technology, Ningbo</td>
+            <td><a href="mailto:pzhengab@connect.ust.hk">pzhengab@connect.ust.hk</a><small class="alumni-email-note">Previously listed</small></td>
+          </tr>
+          <tr>
+            <th scope="row">Li, Hongyong</th>
+            <td><span class="alumni-term">2017–2020</span></td>
+            <td>Lecturer<br>Aerospace Information Technology University</td>
+            <td><a href="mailto:lihongyong0501@163.com">lihongyong0501@163.com</a><small class="alumni-email-note">Previously listed</small></td>
+          </tr>
+          <tr>
+            <th scope="row">Li, Juan</th>
+            <td><span class="alumni-term">2017–2020</span></td>
+            <td><span aria-hidden="true">—</span><span class="visually-hidden">Current position not listed</span></td>
+            <td><a href="mailto:lijuan_sdu@163.com">lijuan_sdu@163.com</a></td>
+          </tr>
+          <tr id="liu-yuhong" data-alumni-city="qingdao" data-alumni-role="masters" tabindex="-1">
+            <th scope="row">Liu, Yuhong</th>
+            <td><span class="alumni-term">2018–2021</span></td>
+            <td>Ph.D. Student<br>Ocean University of China</td>
+            <td><a href="mailto:liuyh133363002207@163.com">liuyh133363002207@163.com</a><small class="alumni-email-note">Previously listed</small></td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="https://jiangshanmu.github.io/mujsh.github.io/">Mu, Jiangshan</a></th>
+            <td><span class="alumni-term">2018–2021</span></td>
+            <td>Postdoctoral Researcher<br>Duke University</td>
+            <td><a href="mailto:jiangshan.mu@duke.edu">jiangshan.mu@duke.edu</a></td>
+          </tr>
+          <tr id="yang-juan" data-alumni-city="qingdao" data-alumni-role="masters" tabindex="-1">
+            <th scope="row">Yang, Juan</th>
+            <td><span class="alumni-term">2018–2021</span></td>
+            <td>Postdoctoral Researcher<br>TRACE</td>
+            <td><a href="mailto:yangjuan@sdu.edu.cn">yangjuan@sdu.edu.cn</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Sun, Yue</th>
+            <td><span class="alumni-term">2019–2022</span></td>
+            <td><span aria-hidden="true">—</span><span class="visually-hidden">Current position not listed</span></td>
+            <td><a href="mailto:YueS516@163.com">YueS516@163.com</a><small class="alumni-email-note">Previously listed</small></td>
+          </tr>
+          <tr>
+            <th scope="row">Zhao, Feng</th>
+            <td><span class="alumni-term">2019–2022</span></td>
+            <td><span aria-hidden="true">—</span><span class="visually-hidden">Current position not listed</span></td>
+            <td><a href="mailto:201912800@mail.sdu.edu.cn">201912800@mail.sdu.edu.cn</a><small class="alumni-email-note">Previously listed</small></td>
+          </tr>
+          <tr>
+            <th scope="row">Zhao, Min</th>
+            <td><span class="alumni-term">2019–2022</span></td>
+            <td>Postdoctoral Researcher<br>University of California, Irvine</td>
+            <td><a href="mailto:mzhao361@163.com">mzhao361@163.com</a><small class="alumni-email-note">Previously listed</small></td>
+          </tr>
+          <tr id="zhang-ji" data-alumni-city="nanjing" data-alumni-role="masters" tabindex="-1">
+            <th scope="row">Zhang, Ji</th>
+            <td><span class="alumni-term">2020–2023</span></td>
+            <td>Ph.D. Student<br>Nanjing University</td>
+            <td><a href="mailto:jizhang@mail.sdu.edu.cn">jizhang@mail.sdu.edu.cn</a><small class="alumni-email-note">Previously listed</small></td>
+          </tr>
+          <tr id="nie-yanqiu" data-alumni-city="nanjing" data-alumni-role="masters" tabindex="-1">
+            <th scope="row">Nie, Yanqiu</th>
+            <td><span class="alumni-term">2021–2024</span></td>
+            <td>Ph.D. Student<br>Nanjing University</td>
+            <td><span aria-hidden="true">—</span><span class="visually-hidden">Email not listed</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Zhang, Jisheng</th>
+            <td><span class="alumni-term">2022–2025</span></td>
+            <td><span aria-hidden="true">—</span><span class="visually-hidden">Current position not listed</span></td>
+            <td><span aria-hidden="true">—</span><span class="visually-hidden">Email not listed</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Ji, Xuanying</th>
+            <td><span class="alumni-term">2023–2026</span></td>
+            <td><span aria-hidden="true">—</span><span class="visually-hidden">Current position not listed</span></td>
+            <td><a href="mailto:jxy15668462325@163.com">jxy15668462325@163.com</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Zhang, Hanyuan</th>
+            <td><span class="alumni-term">2023–2026</span></td>
+            <td><span aria-hidden="true">—</span><span class="visually-hidden">Current position not listed</span></td>
+            <td><span aria-hidden="true">—</span><span class="visually-hidden">Email not listed</span></td>
+          </tr>
+        </tbody>
+        <tbody aria-labelledby="alumni-visiting">
+          <tr>
+            <th class="alumni-group-heading" id="alumni-visiting" scope="rowgroup" colspan="4">Visiting</th>
+          </tr>
+          <tr>
+            <th scope="row">Tang, Jinghao</th>
+            <td><span class="alumni-term">2021–2024</span> · Visiting Student</td>
+            <td><span aria-hidden="true">—</span><span class="visually-hidden">Current position not listed</span></td>
+            <td><span aria-hidden="true">—</span><span class="visually-hidden">Email not listed</span></td>
+          </tr>
+          <tr id="han-zizhen" data-alumni-city="beijing" data-alumni-role="visiting" tabindex="-1">
+            <th scope="row">Han, Zizhen</th>
+            <td><span class="alumni-term">2023–2025</span> · Research Assistant</td>
+            <td>Ph.D. Student<br>Beijing University of Technology</td>
+            <td><span aria-hidden="true">—</span><span class="visually-hidden">Email not listed</span></td>
+          </tr>
+          <tr id="liu-zhou" data-alumni-city="shanghai" data-alumni-role="visiting" tabindex="-1">
+            <th scope="row">Liu, Zhou</th>
+            <td><span class="alumni-term">2023–2024</span> · Research Assistant</td>
+            <td>Ph.D. Student<br>Fudan University</td>
+            <td><span aria-hidden="true">—</span><span class="visually-hidden">Email not listed</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </main>
 
   <footer class="site-footer">

@@ -399,9 +399,12 @@ p { max-width: 68ch; margin: .8rem 0 0; }
   font-weight: 650;
 }
 
+.alumni-directory { margin-top: 1.5rem; overflow-x: auto; }
+.alumni-directory:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+
 .alumni-table {
   width: 100%;
-  margin-top: 1.5rem;
+  min-width: 44rem;
   border-top: 1px solid var(--rule);
   border-collapse: collapse;
   table-layout: fixed;
@@ -415,9 +418,12 @@ p { max-width: 68ch; margin: .8rem 0 0; }
   overflow-wrap: break-word;
 }
 
-.alumni-table th:first-child { width: 23%; }
-.alumni-table th:nth-child(2) { width: 38%; }
+.alumni-table thead th:nth-child(1) { width: 21%; }
+.alumni-table thead th:nth-child(2) { width: 19%; }
+.alumni-table thead th:nth-child(3) { width: 30%; }
 .alumni-table tbody th { font-weight: 650; }
+.alumni-table .alumni-group-heading { background: #f7f2f7; }
+.alumni-email-note { display: block; color: var(--muted); }
 .alumni-term { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 .site-footer { border-top: 1px solid var(--rule); }
@@ -461,5 +467,4 @@ p { max-width: 68ch; margin: .8rem 0 0; }
   .faculty-profile { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .faculty-portrait { width: 9rem; }
   .alumni-table th, .alumni-table td { padding: .55rem .35rem; font-size: .875rem; }
-  .alumni-table th:first-child { width: 26%; }
 }

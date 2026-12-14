@@ -269,6 +269,11 @@ p { max-width: 68ch; margin: .8rem 0 0; }
   margin-top: 1.9rem;
 }
 
+.research-highlight > .research-study + .research-study {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.5rem;
+}
+
 .home-layout .research-study {
   grid-template-columns: minmax(0, 1fr);
   gap: 1rem;

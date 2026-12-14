@@ -77,6 +77,10 @@
       dot.setAttribute('aria-hidden', 'true');
       const link = document.createElement('a');
       link.href = `#${person.id}`;
+      link.addEventListener('click', () => {
+        const group = document.getElementById(person.id)?.closest('details.alumni-group');
+        if (group) group.open = true;
+      });
       link.textContent = person.name;
       link.setAttribute('aria-label', `${person.name}, former ${roleLabels[person.role]}`);
       const position = document.createElement('span');

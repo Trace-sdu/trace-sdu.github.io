@@ -18,20 +18,17 @@
     qingdao: { name: 'Qingdao', coordinates: [36.07, 120.38], inChina: true },
     shanghai: { name: 'Shanghai', coordinates: [31.23, 121.47], inChina: true },
   };
-  // The first eligible role is the highest one shown on the map.
   const roleLabels = {
-    postdoc: 'Postdoctoral Fellow',
-    phd: 'Ph.D. Student',
-    masters: 'Master’s Student',
-    visiting: 'Visiting Member',
+    postdoc: 'Postdoc',
+    phd: 'PhD',
+    masters: 'Master’s',
   };
-  const rolePriority = Object.keys(roleLabels);
   const alumniByCity = new Map();
-  for (const row of document.querySelectorAll('.alumni-table tr[data-alumni-city][data-alumni-role]')) {
-    const { alumniCity, alumniRole } = row.dataset;
-    const formerRoles = alumniRole.split(/\s+/);
-    const role = rolePriority.find(candidate => formerRoles.includes(candidate));
-    if (!row.id || !Object.hasOwn(cities, alumniCity) || !role) continue;
+  for (const row of document.querySelectorAll('.alumni-table tr[data-alumni-city]')) {
+    const { alumniCity } = row.dataset;
+    const group = row.closest('.alumni-table').getAttribute('aria-labelledby');
+    const role = group?.replace(/^alumni-/, '');
+    if (!row.id || !Object.hasOwn(cities, alumniCity) || !Object.hasOwn(roleLabels, role)) continue;
 
     const alumni = alumniByCity.get(alumniCity) ?? [];
     alumni.push({
@@ -82,7 +79,7 @@
         if (group) group.open = true;
       });
       link.textContent = person.name;
-      link.setAttribute('aria-label', `${person.name}, former ${roleLabels[person.role]}`);
+      link.setAttribute('aria-label', `${person.name}, ${roleLabels[person.role]} group`);
       const position = document.createElement('span');
       position.className = 'alumni-map-position';
       position.textContent = person.position;

@@ -123,7 +123,7 @@
     }
 
     const layer = leaflet.maplibreGL({
-      style: new URL('alumni-basemap.json?v=1', baseUrl).href,
+      style: new URL('alumni-basemap.json?v=2', baseUrl).href,
       interactive: false,
       attributionControl: {
         customAttribution: '<a href="https://openfreemap.org/">OpenFreeMap</a> · © <a href="https://openmaptiles.org/">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',

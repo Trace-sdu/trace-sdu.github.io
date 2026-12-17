@@ -9,15 +9,18 @@
   const cities = {
     beijing: { name: 'Beijing', coordinates: [39.90, 116.41], inChina: true },
     durham: { name: 'Durham, NC', coordinates: [36.00, -78.90] },
+    hefei: { name: 'Hefei', coordinates: [31.86, 117.28], inChina: true },
     hongkong: { name: 'Hong Kong', coordinates: [22.32, 114.17], inChina: true },
     irvine: { name: 'Irvine, CA', coordinates: [33.68, -117.83] },
     jinan: { name: 'Jinan', coordinates: [36.67, 117.12], inChina: true },
     jiujiang: { name: 'Jiujiang', coordinates: [29.71, 115.99], inChina: true },
+    kunming: { name: 'Kunming', coordinates: [25.04, 102.72], inChina: true },
     nanjing: { name: 'Nanjing', coordinates: [32.06, 118.80], inChina: true },
     ningbo: { name: 'Ningbo', coordinates: [29.87, 121.55], inChina: true },
     qingdao: { name: 'Qingdao', coordinates: [36.07, 120.38], inChina: true },
     shanghai: { name: 'Shanghai', coordinates: [31.23, 121.47], inChina: true },
     tangshan: { name: 'Tangshan', coordinates: [39.64, 118.18], inChina: true },
+    weifang: { name: 'Weifang', coordinates: [36.71, 119.10], inChina: true },
   };
   const roleLabels = {
     postdoc: 'Postdoc',

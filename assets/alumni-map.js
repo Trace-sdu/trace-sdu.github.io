@@ -19,6 +19,7 @@
     ningbo: { name: 'Ningbo', coordinates: [29.87, 121.55], inChina: true },
     qingdao: { name: 'Qingdao', coordinates: [36.07, 120.38], inChina: true },
     shanghai: { name: 'Shanghai', coordinates: [31.23, 121.47], inChina: true },
+    syracuse: { name: 'Syracuse, NY', coordinates: [43.05, -76.15] },
     tangshan: { name: 'Tangshan', coordinates: [39.64, 118.18], inChina: true },
     weifang: { name: 'Weifang', coordinates: [36.71, 119.10], inChina: true },
   };

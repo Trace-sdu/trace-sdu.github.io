@@ -472,7 +472,9 @@ p { max-width: 68ch; margin: .8rem 0 0; }
 .alumni-table thead th:nth-child(2) { width: 19%; }
 .alumni-table thead th:nth-child(3) { width: 30%; }
 .alumni-table tbody th { font-weight: 650; }
-.alumni-term { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.alumni-position { font-weight: 600; }
+.alumni-affiliation, .alumni-term { color: var(--muted); font-weight: 400; }
+.alumni-term { white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 .site-footer { border-top: 1px solid var(--rule); }
 

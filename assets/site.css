@@ -482,8 +482,9 @@ p { max-width: 68ch; margin: .8rem 0 0; }
   color: #fff;
   text-align: center;
 }
-.footer-inner { padding-block: 1.15rem 1.25rem; }
+.footer-inner { padding-block: .375rem .625rem; }
 .footer-nav {
+  color: #ffff00;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -515,7 +516,7 @@ p { max-width: 68ch; margin: .8rem 0 0; }
 }
 .footer-inner p {
   max-width: none;
-  margin: .15rem 0 0;
+  margin: 0;
   font-size: .875rem;
   line-height: 1.55;
   text-wrap: balance;

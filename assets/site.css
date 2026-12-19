@@ -484,7 +484,7 @@ p { max-width: 68ch; margin: .8rem 0 0; }
 }
 .footer-inner { padding-block: .375rem .625rem; }
 .footer-nav {
-  color: #ffff00;
+  color: #FFD700;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;

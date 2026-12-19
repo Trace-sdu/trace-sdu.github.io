@@ -6,8 +6,8 @@
   <meta name="description" content="TRACE research on long-term background observation sites, including Mt. Tai, highly reactive gases, ocean–atmosphere chemical interactions, and ozone pollution.">
   <title>TRACE | Team for Research on Atmospheric Chemistry &amp; Environment</title>
   <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
-  <link rel="stylesheet" href="./assets/site.css?v=home-findings-stacked">
-  <script src="./assets/navigation.js?v=topic-scroll" defer></script>
+  <link rel="stylesheet" href="./assets/site.css?v=trace-footer">
+  <script src="./assets/navigation.js?v=trace-footer" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to research topics</a>
@@ -107,8 +107,8 @@
 
         <section class="research-study">
           <div>
-            <h4>New Particle Formation and Growth, Cloud Condensation Nuclei, and Ice Nuclei</h4>
-            <p>Campaigns from 2007 to 2018 found that newly formed particles grew more slowly as sulfur dioxide emissions declined. Fewer reached sizes at which they could act as cloud condensation nuclei, even during campaigns that recorded higher yields of newly formed particles.</p>
+            <h4 id="ice-nuclei">New Particle Formation and Growth, Cloud Condensation Nuclei, and Ice Nuclei</h4>
+            <p>Campaigns from 2007 to 2018 found that newly formed particles grew more slowly as sulfur dioxide emissions declined. Fewer reached sizes at which they could act as cloud condensation nuclei, even during campaigns that recorded higher yields of newly formed particles. In 2021, ice-nucleating particle concentrations at Mt. Tai peaked in spring, largely due to long-range transport of mineral dust.</p>
             <ul class="research-papers" role="list" aria-label="Related publications">
               <li><a href="https://doi.org/10.1021/acs.est.6c04501">Cui et al., <cite>Environmental Science &amp; Technology</cite>, 2026</a></li>
               <li><a href="https://doi.org/10.1016/j.jes.2026.105709">Sun et al., <cite>Journal of Environmental Sciences</cite>, 2026</a></li>
@@ -267,9 +267,22 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <span>Copyright (c) 2026 Team for Research on Atmospheric Chemistry &amp; Environment (TRACE), Shandong University.<br>
-        Designed by Likun Xue, Yuqiang Zhang and Jiangshan Mu.</span>
-      <a href="https://github.com/Trace-sdu/trace-sdu.github.io">GitHub</a>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="./" aria-current="page">Home</a>
+        <a href="./research/">Research</a>
+        <a href="./publication/">Publication</a>
+        <details class="people-menu">
+          <summary>People</summary>
+          <ul>
+            <li><a href="./people/principal-investigator/">Team Leader</a></li>
+            <li><a href="./people/faculty/">Principal Investigator</a></li>
+            <li><a href="./people/team-member/">Team Member</a></li>
+            <li><a href="./people/alumni/">Alumni</a></li>
+          </ul>
+        </details>
+        <a href="./resource/">Resource</a>
+      </nav>
+      <p>Copyright © 2026 TRACE, Shandong University.<span class="footer-rights"> All rights reserved.</span></p>
     </div>
   </footer>
 

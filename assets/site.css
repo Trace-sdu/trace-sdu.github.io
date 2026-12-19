@@ -476,17 +476,49 @@ p { max-width: 68ch; margin: .8rem 0 0; }
 .alumni-affiliation, .alumni-term { color: var(--muted); font-weight: 400; }
 .alumni-term { white-space: nowrap; font-variant-numeric: tabular-nums; }
 
-.site-footer { border-top: 1px solid var(--rule); }
-
-.footer-inner {
+.site-footer {
+  --nav-current: #79346f;
+  background: var(--brand-purple);
+  color: #fff;
+  text-align: center;
+}
+.footer-inner { padding-block: 1.15rem 1.25rem; }
+.footer-nav {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
-  gap: .5rem 1rem;
-  padding-block: 1rem;
-  color: var(--muted);
+  gap: 0 clamp(.5rem, 2.2vw, 1.65rem);
+}
+.footer-nav > a, .footer-nav .people-menu summary {
+  display: flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: clamp(.75rem, 3.5vw, 1rem);
+  font-weight: 550;
+  text-decoration: none;
+}
+.footer-nav > a:hover, .footer-nav .people-menu summary:hover,
+.footer-nav .people-menu[open] summary { text-decoration: underline; text-underline-offset: .22em; }
+.footer-nav > a:focus-visible, .footer-nav .people-menu summary:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.footer-nav .people-menu summary::after { transform: translateY(.1rem) rotate(225deg); }
+.footer-nav .people-menu ul {
+  inset-block: auto 100%;
+  text-align: left;
+}
+.footer-inner p {
+  max-width: none;
+  margin: .15rem 0 0;
   font-size: .875rem;
+  line-height: 1.55;
+  text-wrap: balance;
 }
 
 @media (max-width: 48rem) {
@@ -511,6 +543,10 @@ p { max-width: 68ch; margin: .8rem 0 0; }
 }
 
 @media (max-width: 32rem) {
+  .site-footer .footer-inner { width: calc(100% - 1rem); }
+  .footer-nav { column-gap: clamp(.375rem, 2.5vw, .875rem); }
+  .footer-inner p { font-size: clamp(.75rem, 3.25vw, .875rem); }
+  .footer-rights { display: none; }
   .profile-intro { grid-template-columns: minmax(0, 1fr); }
   .profile-portrait { width: 8rem; }
   .pi-profile-intro .profile-portrait { width: 10rem; }

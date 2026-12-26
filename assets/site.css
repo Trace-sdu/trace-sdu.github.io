@@ -279,9 +279,21 @@ p { max-width: 68ch; margin: .8rem 0 0; }
   gap: 1rem;
 }
 
-.home-layout .research-study > .research-study-figure {
-  width: min(100%, 46rem);
-  justify-self: center;
+.home-layout .research-study-figure {
+  width: fit-content;
+  max-width: min(100%, 39rem);
+  margin-inline: auto;
+}
+
+.home-layout .research-topic > .research-study-figure { margin-top: 1.25rem; }
+.home-layout .research-study-figure + .research-papers { margin-top: 1rem; }
+.home-layout .research-study-figure a { display: block; }
+
+.home-layout .research-study-figure img {
+  width: auto;
+  max-width: 100%;
+  max-height: min(27rem, 96vw);
+  margin-inline: auto;
 }
 
 .research-study h3, .research-references-title { margin: 0; font-size: 1.1rem; line-height: 1.4; }

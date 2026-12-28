@@ -3,10 +3,14 @@
   const tracker = document.querySelector('script[data-goatcounter]');
   if (!copyright || !tracker) return;
 
-  // TOTAL counts visits across the whole site, regardless of the current page.
+  // GoatCounter interprets end as midnight UTC. Include today's visits and
+  // avoid reusing a stale, undated TOTAL response across multiple days.
+  const end = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
   async function visits(period) {
     const url = new URL('/counter/TOTAL.json', tracker.dataset.goatcounter);
     if (period) url.searchParams.set('start', period);
+    url.searchParams.set('end', end);
     try {
       const response = await fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer' });
       if (!response.ok) return null;
@@ -39,7 +43,7 @@
         <dl aria-live="polite">
           <div><dt>All time</dt><dd></dd></div>
         </dl>
-        <small>GoatCounter counts visits by session. Updates may take up to four hours.</small>
+        <small>GoatCounter counts visits by session. Totals are updated periodically.</small>
       </div>`;
     counter.querySelector('summary strong').textContent = total;
     counter.querySelector('dd').textContent = total;

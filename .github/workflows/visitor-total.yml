@@ -1,0 +1,85 @@
+name: Sync TRACE visitor total
+
+on:
+  schedule:
+    - cron: '2-59/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trace-visitor-total
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'Trace-sdu/trace-sdu.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Publish only the cumulative count on visitor-data
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          'use strict';
+
+          // Use a read-only Statistics token scoped to trace-sdu. Never send it to the page.
+          async function getTotal() {
+            const token = process.env.GOATCOUNTER_TOKEN?.trim();
+            if (!token) throw new Error('GOATCOUNTER_TOKEN is not configured');
+            const url = new URL('https://trace-sdu.goatcounter.com/api/v0/stats/total');
+            // Predates the first TRACE pageview. Without start the API returns only a week.
+            url.searchParams.set('start', '2026-01-01T00:00:00Z');
+            const response = await fetch(url, {
+              headers: {
+                Authorization: 'Bearer ' + token,
+                Accept: 'application/json',
+                'Content-Type': 'application/json'
+              },
+              redirect: 'error',
+              signal: AbortSignal.timeout(12000)
+            });
+            if (!response.ok) throw new Error('GoatCounter HTTP ' + response.status);
+            const { total } = await response.json();
+            if (!Number.isSafeInteger(total) || total < 0) throw new Error('Invalid GoatCounter total');
+            return total;
+          }
+
+          const branch = 'visitor-data';
+          const file = 'https://api.github.com/repos/Trace-sdu/trace-sdu.github.io/contents/total.json';
+
+          async function github(method, url, body) {
+            const result = await fetch(url, {
+              method,
+              headers: {
+                Authorization: 'Bearer ' + process.env.GH_TOKEN,
+                Accept: 'application/vnd.github+json',
+                'Content-Type': 'application/json'
+              },
+              body: body && JSON.stringify(body),
+              redirect: 'error',
+              signal: AbortSignal.timeout(15000)
+            });
+            if (!result.ok) throw new Error('GitHub ' + method + ' HTTP ' + result.status);
+            return result.json();
+          }
+
+          const count = await getTotal();
+          const previous = await github('GET', file + '?ref=' + branch);
+          const old = JSON.parse(Buffer.from(previous.content, 'base64').toString('utf8')).count;
+          if (!Number.isSafeInteger(old) || old < 0) throw new Error('Unexpected previous data');
+          if (old > 0 && count === 0) throw new Error('Ignoring unexpected zero');
+          if (count === old) {
+            console.log('No update needed.');
+          } else {
+            const content = Buffer.from(JSON.stringify({ count }) + '\n').toString('base64');
+            await github('PUT', file, {
+              branch, sha: previous.sha, content, message: 'Refresh TRACE visitor total'
+            });
+            console.log('Visitor total updated.');
+          }
+          NODE

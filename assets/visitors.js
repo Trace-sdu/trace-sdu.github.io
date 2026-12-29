@@ -1,37 +1,16 @@
 (() => {
   const copyright = document.querySelector('.footer-inner > p');
-  const tracker = document.querySelector('script[data-goatcounter]');
-  if (!copyright || !tracker) return;
+  const project = window.sc_project;
+  if (!copyright || !Number.isSafeInteger(project) || document.querySelector('.visitor-count')) return;
 
-  const source = 'https://api.github.com/repos/Trace-sdu/trace-sdu.github.io/contents/total.json?ref=visitor-data';
-  const fallback = new URL('/counter/TOTAL.json', tracker.dataset.goatcounter);
-  fallback.searchParams.set('start', '2026-01-01');
-  const interval = 5 * 60 * 1000;
-  let displayedTotal = 0;
+  // Only the installation snippet records visits. Re-reading this image cannot
+  // add a pageview. Keep the last successful image if the service is offline.
+  const source = new URL('https://c.statcounter.com/counter.php');
+  source.searchParams.set('displayonly', '1');
+  source.searchParams.set('sc_project', project);
+  const interval = 2 * 60 * 1000;
   let lastAttempt = 0;
-  let inFlight = false;
-
-  async function readTotal(url, headers = {}) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 5000);
-    try {
-      const result = await fetch(url, {
-        headers, cache: 'no-cache', credentials: 'omit',
-        referrerPolicy: 'no-referrer', signal: controller.signal
-      });
-      if (!result.ok) return null;
-      const { count } = await result.json();
-      // The public endpoint formats thousands with thin spaces or commas.
-      const raw = String(count).trim();
-      if (!/^(?:\d+|\d{1,3}(?:[,\s.]\d{3})+)$/.test(raw)) return null;
-      const number = Number(raw.replace(/[,\s.]/g, ''));
-      return Number.isSafeInteger(number) ? number : null;
-    } catch {
-      return null;
-    } finally {
-      clearTimeout(timer);
-    }
-  }
+  let pending = null;
 
   const row = document.createElement('div');
   row.className = 'footer-meta';
@@ -44,37 +23,38 @@
     </svg>
     Total Visitors <strong></strong>`;
   const display = counter.querySelector('strong');
-  const format = new Intl.NumberFormat('en-US');
 
-  // Ignore failures, unexpected zeros and older responses on the same page.
-  function showTotal(total) {
-    if (total === null || total <= displayedTotal) return;
-    displayedTotal = total;
-    display.textContent = format.format(total);
-    if (!row.isConnected) {
-      copyright.replaceWith(row);
-      row.append(copyright, counter);
-    }
-  }
-
-  async function refresh() {
-    if (document.hidden || inFlight || Date.now() - lastAttempt < interval - 1000) return;
+  function refresh() {
+    if (document.hidden || pending || Date.now() - lastAttempt < interval - 1000) return;
     lastAttempt = Date.now();
-    inFlight = true;
-    try {
-      // Both sources count the same lifetime visits. Either may be cached for
-      // longer than the other, even if it returns HTTP 200. Never add them.
-      await Promise.all([
-        readTotal(source, { Accept: 'application/vnd.github.raw+json' }).then(showTotal),
-        readTotal(fallback).then(showTotal)
-      ]);
-    } finally {
-      inFlight = false;
-    }
+    const image = new Image();
+    pending = image;
+    image.alt = 'Cumulative visits recorded by Statcounter';
+    image.referrerPolicy = 'no-referrer';
+    image.style.display = 'block';
+    image.onload = () => {
+      if (pending !== image) return;
+      pending = null;
+      // Do not display a tracking pixel or a broken placeholder as a count.
+      if (image.naturalWidth <= 1 || image.naturalHeight <= 1) return;
+      display.replaceChildren(image);
+      if (!row.isConnected) {
+        copyright.replaceWith(row);
+        row.append(copyright, counter);
+      }
+    };
+    image.onerror = () => { if (pending === image) pending = null; };
+    setTimeout(() => { if (pending === image) pending = null; }, 10000);
+    // Avoid reusing an already-decoded image in a long-lived tab.
+    source.searchParams.set('rand', Math.floor(lastAttempt / interval));
+    image.src = source.href;
   }
 
-  refresh();
-  setInterval(refresh, interval);
+  // Let the initial visit reach Statcounter before reading the displayed count.
+  setTimeout(() => {
+    refresh();
+    setInterval(refresh, interval);
+  }, 1500);
   document.addEventListener('visibilitychange', refresh);
-  window.addEventListener('pageshow', refresh);
+  window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
 })();

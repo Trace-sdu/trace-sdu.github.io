@@ -34,17 +34,35 @@ jobs:
             const url = new URL('https://trace-sdu.goatcounter.com/api/v0/stats/total');
             // Predates the first TRACE pageview. Without start the API returns only a week.
             url.searchParams.set('start', '2026-01-01T00:00:00Z');
-            const response = await fetch(url, {
+            const request = () => fetch(url, {
               headers: {
                 Authorization: 'Bearer ' + token,
+                'User-Agent': 'TRACE-Visitor-Sync/1.0 (+https://trace-sdu.com/)',
                 Accept: 'application/json',
                 'Content-Type': 'application/json'
               },
               redirect: 'error',
               signal: AbortSignal.timeout(12000)
             });
-            if (!response.ok) throw new Error('GoatCounter HTTP ' + response.status);
-            const { total } = await response.json();
+            let response = await request();
+            if (response.status === 404) {
+              // A full hits result has the same total. Never count only the first page.
+              console.log('Totals endpoint returned 404, checking complete path statistics.');
+              url.pathname = '/api/v0/stats/hits';
+              url.searchParams.set('limit', '100');
+              url.searchParams.set('daily', 'true');
+              response = await request();
+            }
+            if (!response.ok) {
+              const kind = response.headers.get('content-type')?.split(';')[0];
+              const reason = (await response.text()).toLowerCase();
+              const known = ['unknown token', 'not found', 'unknown site', 'no such site', 'rate limit',
+                             'does not exist', 'permission', 'blocked', 'domain', 'site not found',
+                             'not allowed', 'must be', 'not a valid', 'not enabled', 'email'].filter(s => reason.includes(s));
+              throw new Error('GoatCounter HTTP ' + response.status + ' (' + kind + ', ' + known.join(', ') + ')');
+            }
+            const { total, more } = await response.json();
+            if (url.pathname.endsWith('/hits') && more !== false) throw new Error('Partial statistics');
             if (!Number.isSafeInteger(total) || total < 0) throw new Error('Invalid GoatCounter total');
             return total;
           }

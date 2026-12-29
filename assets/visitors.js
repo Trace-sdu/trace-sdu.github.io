@@ -7,6 +7,7 @@
   const fallback = new URL('/counter/TOTAL.json', tracker.dataset.goatcounter);
   fallback.searchParams.set('start', '2026-01-01');
   const interval = 5 * 60 * 1000;
+  let displayedTotal = 0;
   let lastAttempt = 0;
   let inFlight = false;
 
@@ -45,20 +46,28 @@
   const display = counter.querySelector('strong');
   const format = new Intl.NumberFormat('en-US');
 
+  // Ignore failures, unexpected zeros and older responses on the same page.
+  function showTotal(total) {
+    if (total === null || total <= displayedTotal) return;
+    displayedTotal = total;
+    display.textContent = format.format(total);
+    if (!row.isConnected) {
+      copyright.replaceWith(row);
+      row.append(copyright, counter);
+    }
+  }
+
   async function refresh() {
     if (document.hidden || inFlight || Date.now() - lastAttempt < interval - 1000) return;
     lastAttempt = Date.now();
     inFlight = true;
     try {
-      let total = await readTotal(source, { Accept: 'application/vnd.github.raw+json' });
-      // If the API is down, keep any value already displayed on this page.
-      if (total === null && !display.textContent) total = await readTotal(fallback);
-      if (total === null) return;
-      display.textContent = format.format(total);
-      if (!row.isConnected) {
-        copyright.replaceWith(row);
-        row.append(copyright, counter);
-      }
+      // Both sources count the same lifetime visits. Either may be cached for
+      // longer than the other, even if it returns HTTP 200. Never add them.
+      await Promise.all([
+        readTotal(source, { Accept: 'application/vnd.github.raw+json' }).then(showTotal),
+        readTotal(fallback).then(showTotal)
+      ]);
     } finally {
       inFlight = false;
     }
